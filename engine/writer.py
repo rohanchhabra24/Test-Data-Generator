@@ -11,8 +11,8 @@ def generate_text_data_rows(template_row, scenarios_to_run, pan_fields, scenario
     generated_rows = []
     
     # Sort fixed-width fields right-to-left (start index descending) to prevent shifts
-    fixed_fields = [f for f in pan_fields if f["location_type"] == "fixed_width"]
-    csv_fields = [f for f in pan_fields if f["location_type"] in ("column", "column_header")]
+    fixed_fields = [f for f in pan_fields if f["location_type"] in ("fixed_width", "Fixed-width Position")]
+    csv_fields = [f for f in pan_fields if f["location_type"] in ("column", "column_header", "Column Index", "Column Header Name")]
     
     # Ensure start is cast to int and sort descending
     fixed_fields.sort(key=lambda x: int(x.get("start", 0)), reverse=True)
